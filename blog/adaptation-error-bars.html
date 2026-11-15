@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Adaptation with Error Bars | S. Kranthi Kumar Chowdary</title>
+  <meta name="author" content="S. Kranthi Kumar Chowdary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/png" href="../images/gear.png" />
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../Data/Kranthi_Kumar_CV.pdf" target="_blank">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <article class="post">
+      <p><a href="../blog.html">&larr; All posts</a></p>
+      <h1>Adaptation with Error Bars</h1>
+      <p class="post-subtitle">Why a vision model that adapts online should also prove it isn't quietly degrading.</p>
+      <p class="post-date" style="color:#888;">Jul 2026 • 7 min read</p>
+
+<img alt="SPiDeR-FM architecture diagram" src="../images/blog/bmvc.jpg"/>
+<div class="figcap">fig. 01 · spider-fm architecture</div>
+
+<p>Continual test-time adaptation has a dirty secret: most methods make models <em>worse</em> in the scenarios they were designed for. The model updates itself on its own pseudo-labels, errors feed back into training, and after enough distribution shift the whole thing quietly collapses, with no signal that it's happening.</p>
+<p>My BMVC 2026 submission, <strong>SPiDeR-FM</strong>, starts from a different premise: adaptation is only useful if you can bound its risk. A deployed segmentation model shouldn't just adapt, it should be able to certify, online, that its error stays within a budget.</p>
+<h2>Three decisions, three mechanisms</h2>
+<p>The framework splits adaptation into three questions, each answered by a mechanism with actual statistical footing:</p>
+<ul>
+<li><strong>When to adapt?</strong> A <code>CUSUM</code>-based shift detector watches the input stream. No shift, no adaptation, the fastest way to avoid degradation is to not touch a model that's already right.</li>
+<li><strong>Which pseudo-labels to trust?</strong> <strong>Conformal prediction</strong> filters the model's own predictions, keeping only those whose confidence is calibrated, not just high. Self-training on your own overconfident mistakes is how collapse starts.</li>
+<li><strong>How to adapt?</strong> Segmentation-aware masked reconstruction over a <strong>frozen DINOv2</strong> backbone with <strong>LoRA</strong> adapters. The foundation model's representation is never destroyed; adaptation lives in a small, low-rank, recoverable space.</li>
+</ul>
+<h2>The number that matters</h2>
+<p>Across the ACDC benchmark, fog, night, rain, snow, the system maintains a verifiable risk bound of <strong>ρ̂ₜ ≤ 0.10</strong>. That's the point. Not a leaderboard delta, but an error bar a deployment engineer could actually monitor: a live guarantee that the adapting model has not drifted past its budget.</p>
+<blockquote><p>A model that adapts is a liability. A model that adapts and proves it isn't degrading is infrastructure.</p></blockquote>
+<p>The paper is under review at BMVC 2026 (single-author, supervised by Prof. Balasubramanian Raman, HoD CSE, IIT Roorkee). Preprint available on request, <a href="mailto:kranthi@drivos.in?subject=SPiDeR-FM preprint request">email me</a>.</p>
+    </article>
+  </main>
+
+</body>
+</html>

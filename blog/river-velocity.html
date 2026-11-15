@@ -1,0 +1,53 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Measuring the Ganga from the Sky | S. Kranthi Kumar Chowdary</title>
+  <meta name="author" content="S. Kranthi Kumar Chowdary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/png" href="../images/gear.png" />
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../Data/Kranthi_Kumar_CV.pdf" target="_blank">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <article class="post">
+      <p><a href="../blog.html">&larr; All posts</a></p>
+      <h1>Measuring the Ganga from the Sky</h1>
+      <p class="post-subtitle">How we estimate river surface velocity from a drone, no sensors in the water.</p>
+      <p class="post-date" style="color:#888;">Sep 2026 • 6 min read</p>
+
+<img alt="The River Ganga at Har Ki Pauri, Haridwar" src="../images/blog/ganga.jpg"/>
+<div class="figcap">field_site · ganga @ haridwar</div>
+
+<p>"How fast is the Ganga flowing, right now?" sounds like a question hydrology solved a century ago. It mostly didn't. Gauging stations are sparse and expensive, current meters need someone standing in the river, and the exact moment you most need velocity data, during a flood, is the moment nobody can safely get into the water to measure it.</p>
+<p>At IIT Roorkee, working with Prof. K. S. Kasiviswanathan, I'm building a different instrument: a drone, a camera, and a deep optical flow model.</p>
+<h2>The idea</h2>
+<p>A river's surface is not featureless. Ripples, boils, foam lines, floating debris, the water's texture moves with the water. If a UAV hovers above the river and films it, every pattern on the surface traces the flow field. <strong>Optical flow</strong>, the computer vision task of estimating per-pixel motion between frames, can recover that movement. Convert pixels-per-frame to metres-per-second using the drone's altitude and camera geometry, and you have a velocity map of the entire visible surface, not just one point where a sensor happens to sit.</p>
+<h2>Why it's harder than it sounds</h2>
+<ul>
+<li><strong>Water is a pathological texture.</strong> It's repetitive, low-contrast, and specular. Sun glare creates false motion; smooth patches create no signal at all.</li>
+<li><strong>The camera moves too.</strong> A hovering drone drifts and vibrates. Ego-motion has to be separated from water motion, or you measure the wind, not the river.</li>
+<li><strong>There is no ground truth.</strong> You can't paint markers on a river. Validation has to be built from what the river gives you.</li>
+</ul>
+<h2>Validation, three ways</h2>
+<p>We validate against <strong>GPS-tracked buoys</strong> drifting with the current, the closest thing to truth available in a real river. We check <strong>forward–backward consistency</strong>: run the flow model in both time directions and flag pixels where the answers disagree. And we construct <strong>pseudo ground truth</strong> from reliable trajectories to evaluate the rest of the field. The field site is the Ganga at Haridwar, a river with real discharge, real turbulence, and real stakes for the flood-forecasting systems downstream.</p>
+<blockquote><p>The goal isn't a paper metric. It's a measurement instrument cheap enough that any water authority with a drone can gauge any river, any day.</p></blockquote>
+<p>The work is ongoing. If you work on river monitoring, UAV sensing, or flood forecasting and want to compare notes, <a href="mailto:kranthi@drivos.in">my inbox is open</a>.</p>
+    </article>
+  </main>
+
+</body>
+</html>

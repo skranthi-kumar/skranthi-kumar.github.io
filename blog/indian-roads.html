@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>What 93.7% on Indian Roads Actually Took | S. Kranthi Kumar Chowdary</title>
+  <meta name="author" content="S. Kranthi Kumar Chowdary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/png" href="../images/gear.png" />
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../Data/Kranthi_Kumar_CV.pdf" target="_blank">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <article class="post">
+      <p><a href="../blog.html">&larr; All posts</a></p>
+      <h1>What 93.7% on Indian Roads Actually Took</h1>
+      <p class="post-subtitle">Detection on roads that don't look like the datasets, and how it became a Best Paper and then a startup.</p>
+      <p class="post-date" style="color:#888;">May 2026 • 5 min read</p>
+
+<img alt="Pothole detection bounding boxes on an Indian road" src="../images/blog/pothole.jpg"/>
+<div class="figcap">fig. 02 · detections in the wild</div>
+
+<p>Every object detection tutorial ends the same way: fine-tune on COCO-like data, report mAP, done. Then you point the camera at an actual Indian road and watch the detector fall apart, because nothing in the training distribution prepared it for what roads here actually look like.</p>
+<h2>The gap</h2>
+<p>Potholes aren't objects with clean boundaries; they're irregular, water-filled, shadow-confounded holes that look different at every hour of the day. Traffic signs are faded, bent, painted over, or simply non-standard. The background is a moving wall of two-wheelers, trucks, pedestrians, and livestock. Benchmarks built on European and American streets encode assumptions, lane discipline, standardized signage, homogeneous asphalt, that simply don't hold.</p>
+<h2>What worked</h2>
+<p>With Harshith Y. and Preethiya T., I built a <strong>YOLOv11</strong>-based system trained for this reality. Most of the effort wasn't in the architecture, it was in the data: collecting and labeling road imagery that represents the actual failure modes, hard-negative mining on the confusers (wet patches that look like potholes, shadows that look like both), and augmentation tuned to Indian lighting and monsoon conditions.</p>
+<p>The result: <strong>93.7% precision</strong> on pothole and traffic-sign detection. The work was published at ICDSBS 2025 and received the <strong>Best Paper Award</strong>, and, more importantly, it convinced me that road-native perception was a product, not just a paper.</p>
+<h2>From paper to product</h2>
+<p>That conviction became <a href="https://drivos.in" target="_blank" rel="noopener">Drivos</a>, an AI driver safety platform for India's commercial fleets. The research taught the core lesson the product is built on: <strong>models must be native to the roads they run on</strong>. Fleet safety intelligence trained on the chaos, not imported from cleaner streets.</p>
+<blockquote><p>The dataset is the moat. Anyone can download YOLOv11; almost nobody has labeled the roads it actually needs to survive.</p></blockquote>
+<p>Paper: <a href="https://ieeexplore.ieee.org/abstract/document/11031494" target="_blank" rel="noopener">IEEE Xplore</a>. Product: <a href="https://drivos.in" target="_blank" rel="noopener">drivos.in</a>.</p>
+    </article>
+  </main>
+
+</body>
+</html>
