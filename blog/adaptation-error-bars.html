@@ -33,7 +33,7 @@
 <div class="figcap">fig. 01 · spider-fm architecture</div>
 
 <p>Continual test-time adaptation has a dirty secret: most methods make models <em>worse</em> in the scenarios they were designed for. The model updates itself on its own pseudo-labels, errors feed back into training, and after enough distribution shift the whole thing quietly collapses, with no signal that it's happening.</p>
-<p>My BMVC 2026 submission, <strong>SPiDeR-FM</strong>, starts from a different premise: adaptation is only useful if you can bound its risk. A deployed segmentation model shouldn't just adapt, it should be able to certify, online, that its error stays within a budget.</p>
+<p>My recent work, <strong>SPiDeR-FM</strong>, starts from a different premise: adaptation is only useful if you can bound its risk. A deployed segmentation model shouldn't just adapt, it should be able to certify, online, that its error stays within a budget.</p>
 <h2>Three decisions, three mechanisms</h2>
 <p>The framework splits adaptation into three questions, each answered by a mechanism with actual statistical footing:</p>
 <ul>
@@ -44,7 +44,7 @@
 <h2>The number that matters</h2>
 <p>Across the ACDC benchmark, fog, night, rain, snow, the system maintains a verifiable risk bound of <strong>ρ̂ₜ ≤ 0.10</strong>. That's the point. Not a leaderboard delta, but an error bar a deployment engineer could actually monitor: a live guarantee that the adapting model has not drifted past its budget.</p>
 <blockquote><p>A model that adapts is a liability. A model that adapts and proves it isn't degrading is infrastructure.</p></blockquote>
-<p>The paper is under review at BMVC 2026 (single-author, supervised by Prof. Balasubramanian Raman, HoD CSE, IIT Roorkee). Preprint available on request, <a href="mailto:kranthi@drivos.in?subject=SPiDeR-FM preprint request">email me</a>.</p>
+<p>This is a single-author manuscript, supervised by Prof. Balasubramanian Raman, HoD CSE, IIT Roorkee. A copy is available on request, <a href="mailto:kranthi@drivos.in?subject=SPiDeR-FM preprint request">email me</a>.</p>
     </article>
   </main>
 

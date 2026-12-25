@@ -1,0 +1,91 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>The Drone Is One Pixel Wide | S. Kranthi Kumar Chowdary</title>
+  <meta name="author" content="S. Kranthi Kumar Chowdary">
+  <meta name="description" content="How far away can a 4K camera find a small drone? I worked it out, then checked it with a simulation.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Drone Is One Pixel Wide">
+  <meta property="og:description" content="How far away can a 4K camera find a small drone? I worked it out, then checked it with a simulation.">
+  <meta property="og:url" content="https://skranthi-kumar.github.io/blog/one-pixel-drone.html">
+  <meta property="og:image" content="https://skranthi-kumar.github.io/images/blog/drone-or-bird-real.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/png" href="../images/gear.png" />
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+</head>
+
+<body>
+
+  <nav class="site-nav">
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../Data/Kranthi_Kumar_CV.pdf" target="_blank">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <article class="post">
+      <p><a href="../blog.html">&larr; All posts</a></p>
+      <h1>The Drone Is One Pixel Wide</h1>
+      <p class="post-subtitle">How far away can a 4K camera find a small drone? I worked it out, then checked it with a simulation.</p>
+      <p class="post-date" style="color:#888;">Dec 2026 • 5 min read</p>
+
+<img alt="Real video frame: a drone is a barely visible speck in a blue sky above fields, with an enlarged close-up" src="../images/blog/drone-real-frame.jpg"/>
+<div class="figcap">There is a drone in this frame. Real video, footage from <a href="https://github.com/DroneDetectionThesis/Drone-detection-dataset" target="_blank" rel="noopener">Svanstr&ouml;m et al.</a> (CC0).</div>
+
+<p>Point a 4K camera with a 60&deg; lens at the sky. One kilometre away, a 30 cm drone is <strong>one pixel wide</strong> in your video. At 54 km/h it reaches you in 67 seconds.</p>
+<img alt="Simulated view of the same 30 cm drone at 1 km: about one pixel in a wide camera, about seven pixels in a zoomed camera" src="../images/blog/drone-pixel.png"/>
+<div class="figcap">The same drone through two cameras. Simulated.</div>
+<p>Guarding a place against small drones with ordinary cameras is attractive because cameras are cheap. So I wanted to know one thing: how far away can that camera find the drone, if I refuse to accept more than one false alarm an hour?</p>
+<p>My answer: <strong>about 230 metres from a single frame, and about 560 metres if you add up 30 frames.</strong> At one kilometre, it has no chance. Here is why.</p>
+
+<h2>The false alarms set the rules</h2>
+<p>A 4K video at 30 frames per second gives you 896 billion pixels an hour. Each one is a chance to be wrong. Suppose you raise an alarm when a pixel is 3 standard deviations away from the sky, which sounds strict. Random noise alone would then trigger about 336,000 alarms <em>every second</em>.</p>
+<p>To get down to one an hour, the threshold has to be 7.0 standard deviations. To also catch 90% of real drones, the drone's signal has to be 8.3 times the noise. That number, not the detector, decides how far you can see.</p>
+
+<h2>One pixel is not one pixel of drone</h2>
+<p>Seen from the front, a quadcopter is mostly gaps: thin arms, a small body, air in between. In my silhouette it fills only about a tenth of the square it sits in. The lens blurs that over a few pixels, and haze takes away about a third of the contrast at one kilometre.</p>
+<p>With a drone 30% darker than the sky and 2% noise per pixel, the signal at one kilometre is <strong>0.46 times the noise</strong>. I need 8.3. A single frame first reaches that at 228 metres, where the drone is 4.4 pixels wide. At 54 km/h, that leaves 15 seconds.</p>
+
+<h2>Adding frames helps, but not for free</h2>
+<p>Add up N frames along the drone's path, and the signal grows N times while the noise grows only &radic;N times. For 30 frames, one second of video, that is 5.5 times better.</p>
+<p>The catch is that you don't know the path. A drone crossing at 15 m/s moves 1.7 pixels per frame, so you have to try every straight path it could have taken: 9,801 of them for each starting pixel. More tries mean more chances of a false alarm, so the threshold rises from 7.0 to 7.8. It is still a very good trade. The signal needed per frame drops from 8.3 to 1.7, and the distance goes from 228 to <strong>557 metres</strong>. That is 37 seconds of warning instead of 15.</p>
+<img alt="Chart of drones found against distance. One frame falls from 90 percent at 228 metres; thirty frames added up falls from 90 percent at 557 metres; at one kilometre both are at zero" src="../images/blog/drone-distance.png"/>
+<div class="figcap">Lines: theory. Dots: 2,000 simulated detections each, with 95% intervals. 60&deg; lens, one false alarm an hour.</div>
+
+<h2>Is it a drone or a bird?</h2>
+<p>Finding a dot is half the job. These two are from real videos. One is a drone and one is a bird.</p>
+<img alt="Two enlarged real crops, A and B, each a dark smudge a few pixels wide" src="../images/blog/drone-or-bird-real.png"/>
+<div class="figcap">A is the drone. B is the bird. Footage from <a href="https://github.com/DroneDetectionThesis/Drone-detection-dataset" target="_blank" rel="noopener">Svanstr&ouml;m et al.</a> (CC0).</div>
+<p>Here is another real drone, filmed at 31 pixels wide and then shrunk. The shape survives at 8 pixels. At 4 it is a smudge.</p>
+<img alt="A real drone shown 31, 12, 8, 4 and 2 pixels wide" src="../images/blog/drone-real-shrink.png"/>
+<div class="figcap">Footage from <a href="https://github.com/DroneDetectionThesis/Drone-detection-dataset" target="_blank" rel="noopener">Svanstr&ouml;m et al.</a> (CC0), shrunk by averaging pixels.</div>
+<p>To put numbers on it, I drew drones and birds at the same width in pixels, in random poses, and asked a template-matching classifier to tell them apart from one frame. It had never seen those exact poses.</p>
+<img alt="Chart of drone or bird accuracy against width in pixels: 51 percent at one pixel, 65 percent at four, 91 percent at six, 99 percent at eight" src="../images/blog/drone-or-bird.png"/>
+<div class="figcap">3,000 simulated images per point, with 95% intervals.</div>
+<p>Up to 3 pixels it is close to a coin toss (51 to 53%). At 4 pixels it gets 65%, at 6 pixels 91%, and at 8 pixels 99%.</p>
+<p>Now put the two results together. The wide camera finds the drone at 557 metres, where it is 1.8 pixels wide. At that size, one frame cannot tell you what it is.</p>
+
+<h2>So use two cameras</h2>
+<p>A 10&deg; lens makes the same drone 6.6 times bigger. At 557 metres it is 11.8 pixels wide, enough for the classifier above. But covering the full circle takes 36 of those cameras instead of 6.</p>
+<p>That suggests a simple design: <strong>wide cameras that add up frames to find a moving dot, and one zoom camera that turns to check it.</strong> The wide cameras never have to say "drone". They only have to say "look there".</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><strong>The results are from a simulation.</strong> The real frames above are only illustrations. The sky is smooth and the noise is random. Real skies have clouds, trees, insects and video compression, and all of them cause false alarms. Read these distances as a best case for this camera and this drone.</li>
+<li><strong>The drone flies straight</strong> for the one second I add up, and my search knows its shape.</li>
+<li><strong>The inputs matter.</strong> If visibility drops from 10 km to 3 km, 557 metres becomes 450. A lower-contrast drone or a noisier camera shortens it further.</li>
+<li><strong>The bird test uses shapes I drew</strong>, not photographs. A real classifier could do better with colour and movement, or worse with real birds.</li>
+</ul>
+<p>The next step is to repeat this on real video. There is a <a href="https://github.com/DroneDetectionThesis/Drone-detection-dataset" target="_blank" rel="noopener">free dataset of labelled drone and bird clips</a> that would suit it.</p>
+<p>The code and every number here are <a href="https://github.com/skranthi-kumar/skranthi-kumar.github.io/tree/main/blog/code" target="_blank" rel="noopener">on GitHub</a>. Change the camera or the drone at the top of the file and run it again. If you work on counter-drone systems and see a mistake, please tell me: <a href="mailto:sariputikranthi@gmail.com">sariputikranthi@gmail.com</a>.</p>
+    </article>
+  </main>
+
+</body>
+</html>
