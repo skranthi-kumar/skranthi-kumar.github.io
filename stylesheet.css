@@ -201,10 +201,9 @@ span.highlight {
 /* Institution logos */
 .logo-row {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
+  gap: 64px;
   padding: 20px;
 }
 
@@ -228,7 +227,8 @@ span.highlight {
     justify-content: center;
     gap: 1.25rem;
   }
-  .logo-row img { height: 52px; }
+  .logo-row { gap: 12px; padding: 20px 8px; }
+  .logo-row img { height: min(44px, 11vw); max-width: none; }
 }
 
 /* Shared page wrapper for Blog / Gallery */
@@ -446,3 +446,33 @@ article.post blockquote {
   color: #444;
   font-style: italic;
 }
+
+/* Home page */
+.pubname { color: #666; }
+.thumb img { object-fit: contain; }
+
+/* Home page on phones: one column instead of side-by-side cells */
+@media (max-width: 600px) {
+  .stack {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  td.stack { padding: 8px 16px !important; }
+  td.photo img { width: 60% !important; margin: 0 auto; }
+  td.thumb { padding-top: 24px !important; }
+  td.thumb img { max-width: 100%; height: auto; }
+}
+
+/* News: scrolls inside its own box */
+.news-scroll {
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 0 20px;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+.news-scroll::-webkit-scrollbar { width: 8px; }
+.news-scroll::-webkit-scrollbar-thumb { background: #bbb; border-radius: 4px; }
+.news-scroll::-webkit-scrollbar-track { background: #f3f3f3; }
